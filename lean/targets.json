@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073354-63E5-CampoamorStursbergZernikeSymmetryAlgebraicIndependence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every order and every coefficient choice in the assumptions, prove that the two triples\n$$ (\\hat H_N,\\hat C,\\hat I_N)\\qquad\\text{and}\\qquad (\\hat H_N,\\hat C,\\hat I_N') $$\nare each algebraically independent. In this operator realization the algebraic independence of a triple is expressed using polynomial monomials with the operator factors in the displayed order. Precisely, for each $T\\in\\{\\hat I_N,\\hat I_N'\\}$, prove that for every finitely supported family of complex numbers $(\\lambda_{abc})_{(a,b,c)\\in\\mathbb{Z}_{\\geq 0}^3}$,\n$$\\sum_{a,b,c\\geq 0}\\lambda_{abc}\\,\\hat H_N^a \\hat C^b T^c=0\\quad\\Longrightarrow\\quad\n\\lambda_{abc}=0\\quad\\text{for every }a,b,c\\geq 0.$$\nThe operator equality is on all polynomial wavefunctions in $V$. Equivalently, each family of ordered monomials is linearly independent over $\\mathbb{C}$. The second part of the source conjecture asserts algebraic independence of these two triples and hence quantum superintegrability.",
+          "title": "Algebraic independence of generalized quantum Zernike symmetries",
+          "value": "The assertion supplies the independence condition for quantum superintegrability of the generalized Zernike Hamiltonian at arbitrary order, including degenerate coefficient choices. It establishes the absence of scalar polynomial relations in each of the two ordered triples."
+        },
+        "zh": {
+          "statement": "对假设中的任意阶数与任意系数组合，证明两个三元组\n$$ (\\hat H_N,\\hat C,\\hat I_N)\\qquad\\text{和}\\qquad (\\hat H_N,\\hat C,\\hat I_N') $$\n各自代数独立。在此算子实现中，采用依照三元组所列顺序排列因子的多项式单项式来表达代数独立性。确切地说，对每个 $T\\in\\{\\hat I_N,\\hat I_N'\\}$ 及任意有限支撑的复数族 $(\\lambda_{abc})_{(a,b,c)\\in\\mathbb{Z}_{\\geq 0}^3}$，证明\n$$\\sum_{a,b,c\\geq 0}\\lambda_{abc}\\,\\hat H_N^a \\hat C^b T^c=0\\quad\\Longrightarrow\\quad\n\\lambda_{abc}=0\\quad\\text{对所有 }a,b,c\\geq 0.$$\n上述算子等式作用在 $V$ 的全部多项式波函数上。等价地，每个有序单项式族均在 $\\mathbb{C}$ 上线性无关。原文猜想第二项断言这两个三元组分别代数独立，从而得到量子超可积性。",
+          "title": "广义量子 Zernike 对称算子的代数独立性",
+          "value": "该命题给出任意阶广义量子 Zernike Hamiltonian 的量子超可积性所需的独立性条件，涵盖退化系数组合。它要求两个有序算子三元组各自不存在非平凡的标量多项式关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rutwig Campoamor-Stursberg",
+          "Francisco J. Herranz",
+          "Danilo Latini",
+          "Ian Marquette",
+          "Alfonso Blasco"
+        ],
+        "locator": "Section Five, page nineteen, Conjecture One part two, read with part one. Section Two, pages five and six, Equations Two dot One, Two dot Three, Two dot Five, Two dot Six and Two dot Seven define the operators and their correction terms. The paragraph following Equation Two dot Seven gives the independence assertion.",
+        "path": "README.md",
+        "prior_credit": "Campoamor-Stursberg, Herranz, Latini, Marquette and Blasco formulate the general-order conjecture and analyze the first five orders. The pinned TrureTuring proof establishes the requisite symmetry forms, commutation conditions and ladder factorization on polynomial wavefunctions. Its stated proposition leaves algebraic independence unresolved. The present target adopts the ordered-monomial convention for algebraic independence of quantum operators.",
+        "revision": "e6b7dfb80561727a264730139f8375931e871981",
+        "sha256": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796"
+      },
+      "state": "preparing",
+      "target_digest": "0d190946f479fe75da4bf40ea5b1249828c7db05d1af45ad1e54e94b2a787db2"
+    }
+  }
 }
