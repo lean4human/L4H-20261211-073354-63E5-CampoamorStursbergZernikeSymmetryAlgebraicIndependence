@@ -24,6 +24,30 @@
           "value": "该命题给出任意阶广义量子 Zernike Hamiltonian 的量子超可积性所需的独立性条件，涵盖退化系数组合。它要求两个有序算子三元组各自不存在非平凡的标量多项式关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter range includes order one and zero coefficients, including the all-zero sequence. Only grading-zero correction monomials of positive total degree at most twice the order are generators. The full symmetry order is bounded by the larger of two and the stated order.",
+        "correspondence": {
+          "conclusion": "For each admissible operator separately, the target requires linear independence over the complex numbers of all ordered powers of the Hamiltonian, angular momentum, and that operator. The conjunction covers the two source triples.",
+          "correspondence": "Source coordinates one and two map to Fin two indices zero and one. The manuscript chooses the order of factors given by the displayed triple. The paper leaves the exact convention for noncommutative polynomial relations implicit.",
+          "definitions": "The frozen definitions use multiplication and differentiation on the complex polynomial module, the dot operator, the Hamiltonian, angular momentum, and the grading-zero normal-ordered correction span. The Lean names q, p, dot, hamiltonian, angularMomentum, monomial, and corrections implement these objects.",
+          "hypotheses": "For every positive order and every indexed coefficient that is real or purely imaginary, take any pair of the prescribed forms commuting with the Hamiltonian. Universality over admissible pairs is the operational reading of the source conditional on page six. Part two on page nineteen itself refers back to the pair in part one.",
+          "reviewer": "site-review-1pXN1f25pL9J9NoOYTKVd7XNxST_sTXvjUujeAMiVQw",
+          "scope": "The target isolates the conditional independence assertion on polynomial wavefunctions in Conjecture One part two. Part one also discusses the momentum order of the symmetries. Part three asks for ladder operators and factorization. Those conclusions have different scopes.",
+          "source_statement": "Section Five, page nineteen, Conjecture One part two assigns algebraic independence to both triples. Section Two, after Equation Two dot Seven, explicitly gives the conditional reading once the prescribed quantum symmetries have been found."
+        },
+        "dependencies": "The original authors and the paper locator are fixed in the source references. The pinned TrureTuring declaration at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 is recorded as a related prior result, with its scope limited to symmetry existence and ladder identities.",
+        "domains": "The manuscript restricts the differential realization in Equation Two dot One to all complex polynomial wavefunctions in two variables. This is the algebraic carrier represented in Lean by complex-linear endomorphisms of the two-variable polynomial ring.",
+        "evidence": {
+          "audit_sha256": "92a2ec65b6351e0232b1bfab3fcfcfd863730f64e884ff825d5626d5a252475b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ab19e71d4293de99402dc03a1ae1784fc1222e9857e8f9a1ddc6690d1c5c80a"
+        },
+        "nonvacuity": "The fixed ladder-factorization theorem gives two witnesses with the prescribed squares, correction span, and commutation conditions at each positive order and for every complex coefficient sequence. This ensures the antecedents can be instantiated throughout the permitted range.",
+        "preparer": "site-publication-e6b7dfb80561727a264730139f8375931e871981",
+        "reviewer": "site-review-1pXN1f25pL9J9NoOYTKVd7XNxST_sTXvjUujeAMiVQw",
+        "source_sha256": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796",
+        "target_digest": "0d190946f479fe75da4bf40ea5b1249828c7db05d1af45ad1e54e94b2a787db2"
+      },
       "source": {
         "authors": [
           "Rutwig Campoamor-Stursberg",
@@ -38,7 +62,7 @@
         "revision": "e6b7dfb80561727a264730139f8375931e871981",
         "sha256": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0d190946f479fe75da4bf40ea5b1249828c7db05d1af45ad1e54e94b2a787db2"
     }
   }
