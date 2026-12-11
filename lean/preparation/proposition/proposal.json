@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\geq 1$ be an integer and let each coefficient $\\gamma_k\\in\\mathbb{C}$, for $1\\leq k\\leq N$, be arbitrary real or purely imaginary (including zero). Work in the algebraic differential-operator realization on $V=\\mathbb{C}[q_1,q_2]$. Define the position and momentum operators on $V$ by\n$$\\hat q_j f=q_j f,\\qquad \\hat p_j f=-i\\frac{\\partial f}{\\partial q_j}\\quad (j=1,2).$$\nProducts of operators mean composition. Put\n$$\\hat D=\\hat q_1\\hat p_1+\\hat q_2\\hat p_2,\\qquad\n\\hat H_N=\\hat p_1^2+\\hat p_2^2+\\sum_{k=1}^N\\gamma_k\\hat D^k,$$\n$$\\hat C=\\hat q_1\\hat p_2-\\hat q_2\\hat p_1.$$\nLet $S_N$ be the complex linear span of the normally ordered monomials\n$$\\hat q_1^a\\hat q_2^b\\hat p_1^c\\hat p_2^d,\\qquad\na,b,c,d\\in\\mathbb{Z}_{\\geq 0},\\quad a+b=c+d,\\quad 1\\leq a+b+c+d\\leq 2N.$$\nTake any two additional symmetries $\\hat I_N,\\hat I_N'$ of the indicated form:\n$$\\hat I_N-\\hat p_2^2\\in S_N,\\qquad \\hat I_N'-\\hat p_1^2\\in S_N,$$\n$$[\\hat I_N,\\hat H_N]=0,\\qquad [\\hat I_N',\\hat H_N]=0,$$\nwhere $[A,B]=AB-BA$.",
+      "id": "order-coefficients-and-symmetry-pair",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N → ∀ γ : ℕ → ℂ,\n    (∀ k : ℕ, 1 ≤ k → k ≤ N → (γ k).im = 0 ∨ (γ k).re = 0) →\n    ∀ T U : Module.End ℂ (MvPolynomial (Fin 2) ℂ),\n      ZernikeIndependenceTarget.IsSymmetry N γ\n        (ZernikeIndependenceTarget.p 1 ^ 2) T →\n      ZernikeIndependenceTarget.IsSymmetry N γ\n        (ZernikeIndependenceTarget.p 0 ^ 2) U →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N\\geq 1$ be an integer and let each coefficient $\\gamma_k\\in\\mathbb{C}$, for $1\\leq k\\leq N$, be arbitrary real or purely imaginary (including zero). Work in the algebraic differential-operator realization on $V=\\mathbb{C}[q_1,q_2]$. Define the position and momentum operators on $V$ by\n$$\\hat q_j f=q_j f,\\qquad \\hat p_j f=-i\\frac{\\partial f}{\\partial q_j}\\quad (j=1,2).$$\nProducts of operators mean composition. Put\n$$\\hat D=\\hat q_1\\hat p_1+\\hat q_2\\hat p_2,\\qquad\n\\hat H_N=\\hat p_1^2+\\hat p_2^2+\\sum_{k=1}^N\\gamma_k\\hat D^k,$$\n$$\\hat C=\\hat q_1\\hat p_2-\\hat q_2\\hat p_1.$$",
+      "id": "operator-realization",
+      "lean_fragment": "noncomputable def ZernikeIndependenceTarget.q (i : Fin 2) : Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  LinearMap.mulLeft ℂ (X i)\n\nnoncomputable def ZernikeIndependenceTarget.p (i : Fin 2) : Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  (-Complex.I) • (pderiv i).toLinearMap\n\nnoncomputable def ZernikeIndependenceTarget.dot : Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.q 0 * ZernikeIndependenceTarget.p 0 +\n    ZernikeIndependenceTarget.q 1 * ZernikeIndependenceTarget.p 1\n\nnoncomputable def ZernikeIndependenceTarget.angularMomentum :\n    Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.q 0 * ZernikeIndependenceTarget.p 1 -\n    ZernikeIndependenceTarget.q 1 * ZernikeIndependenceTarget.p 0\n\nnoncomputable def ZernikeIndependenceTarget.hamiltonian (N : ℕ) (γ : ℕ → ℂ) :\n    Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.p 0 ^ 2 + ZernikeIndependenceTarget.p 1 ^ 2 +\n    ∑ k ∈ Finset.Icc 1 N, γ k • ZernikeIndependenceTarget.dot ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_N$ be the complex linear span of the normally ordered monomials\n$$\\hat q_1^a\\hat q_2^b\\hat p_1^c\\hat p_2^d,\\qquad\na,b,c,d\\in\\mathbb{Z}_{\\geq 0},\\quad a+b=c+d,\\quad 1\\leq a+b+c+d\\leq 2N.$$\nTake any two additional symmetries $\\hat I_N,\\hat I_N'$ of the indicated form:\n$$\\hat I_N-\\hat p_2^2\\in S_N,\\qquad \\hat I_N'-\\hat p_1^2\\in S_N,$$\n$$[\\hat I_N,\\hat H_N]=0,\\qquad [\\hat I_N',\\hat H_N]=0,$$\nwhere $[A,B]=AB-BA$.",
+      "id": "symmetry-hypotheses",
+      "lean_fragment": "noncomputable def ZernikeIndependenceTarget.monomial (a b c d : ℕ) :\n    Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.q 0 ^ a * ZernikeIndependenceTarget.q 1 ^ b *\n    ZernikeIndependenceTarget.p 0 ^ c * ZernikeIndependenceTarget.p 1 ^ d\n\nnoncomputable def ZernikeIndependenceTarget.corrections (N : ℕ) :\n    Submodule ℂ (Module.End ℂ (MvPolynomial (Fin 2) ℂ)) :=\n  Submodule.span ℂ {A | ∃ a b c d : ℕ,\n    a + b = c + d ∧ 1 ≤ a + b + c + d ∧ a + b + c + d ≤ 2 * N ∧\n    A = ZernikeIndependenceTarget.monomial a b c d}\n\ndef ZernikeIndependenceTarget.IsSymmetry (N : ℕ) (γ : ℕ → ℂ)\n    (base T : Module.End ℂ (MvPolynomial (Fin 2) ℂ)) : Prop :=\n  T - base ∈ ZernikeIndependenceTarget.corrections N ∧\n    T * ZernikeIndependenceTarget.hamiltonian N γ -\n      ZernikeIndependenceTarget.hamiltonian N γ * T = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every order and every coefficient choice in the assumptions, prove that the two triples\n$$ (\\hat H_N,\\hat C,\\hat I_N)\\qquad\\text{and}\\qquad (\\hat H_N,\\hat C,\\hat I_N') $$\nare each algebraically independent. In this operator realization the algebraic independence of a triple is expressed using polynomial monomials with the operator factors in the displayed order. Precisely, for each $T\\in\\{\\hat I_N,\\hat I_N'\\}$, prove that for every finitely supported family of complex numbers $(\\lambda_{abc})_{(a,b,c)\\in\\mathbb{Z}_{\\geq 0}^3}$,\n$$\\sum_{a,b,c\\geq 0}\\lambda_{abc}\\,\\hat H_N^a \\hat C^b T^c=0\\quad\\Longrightarrow\\quad\n\\lambda_{abc}=0\\quad\\text{for every }a,b,c\\geq 0.$$\nThe operator equality is on all polynomial wavefunctions in $V$. Equivalently, each family of ordered monomials is linearly independent over $\\mathbb{C}$. The second part of the source conjecture asserts algebraic independence of these two triples and hence quantum superintegrability.",
+      "id": "ordered-independence-and-quantifiers",
+      "lean_fragment": "def ZernikeIndependenceTarget.OrderedIndependent\n    (H C T : Module.End ℂ (MvPolynomial (Fin 2) ℂ)) : Prop :=\n  LinearIndependent ℂ\n    (fun e : ℕ × ℕ × ℕ => H ^ e.1 * C ^ e.2.1 * T ^ e.2.2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N → ∀ γ : ℕ → ℂ,\n    (∀ k : ℕ, 1 ≤ k → k ≤ N → (γ k).im = 0 ∨ (γ k).re = 0) →\n    ∀ T U : Module.End ℂ (MvPolynomial (Fin 2) ℂ),\n      ZernikeIndependenceTarget.IsSymmetry N γ\n        (ZernikeIndependenceTarget.p 1 ^ 2) T →\n      ZernikeIndependenceTarget.IsSymmetry N γ\n        (ZernikeIndependenceTarget.p 0 ^ 2) U →\n      ZernikeIndependenceTarget.OrderedIndependent\n        (ZernikeIndependenceTarget.hamiltonian N γ)\n        ZernikeIndependenceTarget.angularMomentum T ∧\n      ZernikeIndependenceTarget.OrderedIndependent\n        (ZernikeIndependenceTarget.hamiltonian N γ)\n        ZernikeIndependenceTarget.angularMomentum U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6b7dfb80561727a264730139f8375931e871981",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition tests linear independence of ordered operator monomials on complex polynomial wavefunctions. It considers each admissible symmetry pair at every positive order and for every permitted choice of coefficients.",
+      "credit": "Rutwig Campoamor-Stursberg, Francisco J. Herranz, Danilo Latini, Ian Marquette and Alfonso Blasco proposed the conjecture. The fixed Trureturing result supplies symmetry witnesses and establishes ladder factorization for the companion part.",
+      "motivation": "The authors ask whether the Hamiltonian, angular momentum and each prescribed additional symmetry form a triple of algebraically independent operators. This independence is the remaining algebraic condition for quantum superintegrability in the stated model.",
+      "statement": "For every order and every coefficient choice in the assumptions, prove that the two triples\n$$ (\\hat H_N,\\hat C,\\hat I_N)\\qquad\\text{and}\\qquad (\\hat H_N,\\hat C,\\hat I_N') $$\nare each algebraically independent. In this operator realization the algebraic independence of a triple is expressed using polynomial monomials with the operator factors in the displayed order. Precisely, for each $T\\in\\{\\hat I_N,\\hat I_N'\\}$, prove that for every finitely supported family of complex numbers $(\\lambda_{abc})_{(a,b,c)\\in\\mathbb{Z}_{\\geq 0}^3}$,\n$$\\sum_{a,b,c\\geq 0}\\lambda_{abc}\\,\\hat H_N^a \\hat C^b T^c=0\\quad\\Longrightarrow\\quad\n\\lambda_{abc}=0\\quad\\text{for every }a,b,c\\geq 0.$$\nThe operator equality is on all polynomial wavefunctions in $V$. Equivalently, each family of ordered monomials is linearly independent over $\\mathbb{C}$. The second part of the source conjecture asserts algebraic independence of these two triples and hence quantum superintegrability.",
+      "title": "Algebraic independence of generalized quantum Zernike symmetries"
+    },
+    "zh": {
+      "contribution": "冻结命题在复多项式波函数上检验有序算子单项式族的线性无关性，覆盖每个正整数阶、每组允许的系数以及每对满足指定形式和对易条件的算子。",
+      "credit": "猜想由 Rutwig Campoamor-Stursberg、Francisco J. Herranz、Danilo Latini、Ian Marquette 和 Alfonso Blasco 提出。固定的 Trureturing 定理提供对称算子的见证，并证明同篇第三项的阶梯分解。",
+      "motivation": "原作者问 Hamiltonian、角动量和每一个指定的额外对称算子是否分别构成代数独立的三元组。这是所述模型取得量子超可积性所需的独立性条件。",
+      "statement": "对假设中的任意阶数与任意系数组合，证明两个三元组\n$$ (\\hat H_N,\\hat C,\\hat I_N)\\qquad\\text{和}\\qquad (\\hat H_N,\\hat C,\\hat I_N') $$\n各自代数独立。在此算子实现中，采用依照三元组所列顺序排列因子的多项式单项式来表达代数独立性。确切地说，对每个 $T\\in\\{\\hat I_N,\\hat I_N'\\}$ 及任意有限支撑的复数族 $(\\lambda_{abc})_{(a,b,c)\\in\\mathbb{Z}_{\\geq 0}^3}$，证明\n$$\\sum_{a,b,c\\geq 0}\\lambda_{abc}\\,\\hat H_N^a \\hat C^b T^c=0\\quad\\Longrightarrow\\quad\n\\lambda_{abc}=0\\quad\\text{对所有 }a,b,c\\geq 0.$$\n上述算子等式作用在 $V$ 的全部多项式波函数上。等价地，每个有序单项式族均在 $\\mathbb{C}$ 上线性无关。原文猜想第二项断言这两个三元组分别代数独立，从而得到量子超可积性。",
+      "title": "广义量子 Zernike 对称算子的代数独立性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073354-63E5-CampoamorStursbergZernikeSymmetryAlgebraicIndependence",
+  "review_scope": {
+    "boundary_cases": "The parameter range includes order one and zero coefficients, including the all-zero sequence. Only grading-zero correction monomials of positive total degree at most twice the order are generators. The full symmetry order is bounded by the larger of two and the stated order.",
+    "correspondence": {
+      "conclusion": "For each admissible operator separately, the target requires linear independence over the complex numbers of all ordered powers of the Hamiltonian, angular momentum, and that operator. The conjunction covers the two source triples.",
+      "correspondence": "Source coordinates one and two map to Fin two indices zero and one. The manuscript chooses the order of factors given by the displayed triple. The paper leaves the exact convention for noncommutative polynomial relations implicit.",
+      "definitions": "The frozen definitions use multiplication and differentiation on the complex polynomial module, the dot operator, the Hamiltonian, angular momentum, and the grading-zero normal-ordered correction span. The Lean names q, p, dot, hamiltonian, angularMomentum, monomial, and corrections implement these objects.",
+      "hypotheses": "For every positive order and every indexed coefficient that is real or purely imaginary, take any pair of the prescribed forms commuting with the Hamiltonian. Universality over admissible pairs is the operational reading of the source conditional on page six. Part two on page nineteen itself refers back to the pair in part one.",
+      "reviewer": "site-review-1pXN1f25pL9J9NoOYTKVd7XNxST_sTXvjUujeAMiVQw",
+      "scope": "The target isolates the conditional independence assertion on polynomial wavefunctions in Conjecture One part two. Part one also discusses the momentum order of the symmetries. Part three asks for ladder operators and factorization. Those conclusions have different scopes.",
+      "source_statement": "Section Five, page nineteen, Conjecture One part two assigns algebraic independence to both triples. Section Two, after Equation Two dot Seven, explicitly gives the conditional reading once the prescribed quantum symmetries have been found."
+    },
+    "dependencies": "The original authors and the paper locator are fixed in the source references. The pinned TrureTuring declaration at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 is recorded as a related prior result, with its scope limited to symmetry existence and ladder identities.",
+    "domains": "The manuscript restricts the differential realization in Equation Two dot One to all complex polynomial wavefunctions in two variables. This is the algebraic carrier represented in Lean by complex-linear endomorphisms of the two-variable polynomial ring.",
+    "nonvacuity": "The fixed ladder-factorization theorem gives two witnesses with the prescribed squares, correction span, and commutation conditions at each positive order and for every complex coefficient sequence. This ensures the antecedents can be instantiated throughout the permitted range.",
+    "preparer": "site-publication-e6b7dfb80561727a264730139f8375931e871981",
+    "reviewer": "site-review-1pXN1f25pL9J9NoOYTKVd7XNxST_sTXvjUujeAMiVQw",
+    "source_sha256": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796",
+    "target_digest": "0d190946f479fe75da4bf40ea5b1249828c7db05d1af45ad1e54e94b2a787db2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rutwig Campoamor-Stursberg",
+      "Francisco J. Herranz",
+      "Danilo Latini",
+      "Ian Marquette",
+      "Alfonso Blasco"
+    ],
+    "locator": "Section Five, page nineteen, Conjecture One part two, read with part one. Section Two, pages five and six, Equations Two dot One, Two dot Three, Two dot Five, Two dot Six and Two dot Seven define the operators and their correction terms. The paragraph following Equation Two dot Seven gives the independence assertion.",
+    "path": "README.md",
+    "prior_credit": "Campoamor-Stursberg, Herranz, Latini, Marquette and Blasco formulate the general-order conjecture and analyze the first five orders. The pinned TrureTuring proof establishes the requisite symmetry forms, commutation conditions and ladder factorization on polynomial wavefunctions. Its stated proposition leaves algebraic independence unresolved. The present target adopts the ordered-monomial convention for algebraic independence of quantum operators.",
+    "revision": "e6b7dfb80561727a264730139f8375931e871981",
+    "sha256": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796"
+  },
+  "source_digest": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796",
+  "sources": {
+    "README.md": {
+      "sha256": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MvPolynomial\nopen scoped BigOperators\n\nnoncomputable def ZernikeIndependenceTarget.q (i : Fin 2) : Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  LinearMap.mulLeft ℂ (X i)\n\nnoncomputable def ZernikeIndependenceTarget.p (i : Fin 2) : Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  (-Complex.I) • (pderiv i).toLinearMap\n\nnoncomputable def ZernikeIndependenceTarget.dot : Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.q 0 * ZernikeIndependenceTarget.p 0 +\n    ZernikeIndependenceTarget.q 1 * ZernikeIndependenceTarget.p 1\n\nnoncomputable def ZernikeIndependenceTarget.angularMomentum :\n    Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.q 0 * ZernikeIndependenceTarget.p 1 -\n    ZernikeIndependenceTarget.q 1 * ZernikeIndependenceTarget.p 0\n\nnoncomputable def ZernikeIndependenceTarget.hamiltonian (N : ℕ) (γ : ℕ → ℂ) :\n    Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.p 0 ^ 2 + ZernikeIndependenceTarget.p 1 ^ 2 +\n    ∑ k ∈ Finset.Icc 1 N, γ k • ZernikeIndependenceTarget.dot ^ k\n\nnoncomputable def ZernikeIndependenceTarget.monomial (a b c d : ℕ) :\n    Module.End ℂ (MvPolynomial (Fin 2) ℂ) :=\n  ZernikeIndependenceTarget.q 0 ^ a * ZernikeIndependenceTarget.q 1 ^ b *\n    ZernikeIndependenceTarget.p 0 ^ c * ZernikeIndependenceTarget.p 1 ^ d\n\nnoncomputable def ZernikeIndependenceTarget.corrections (N : ℕ) :\n    Submodule ℂ (Module.End ℂ (MvPolynomial (Fin 2) ℂ)) :=\n  Submodule.span ℂ {A | ∃ a b c d : ℕ,\n    a + b = c + d ∧ 1 ≤ a + b + c + d ∧ a + b + c + d ≤ 2 * N ∧\n    A = ZernikeIndependenceTarget.monomial a b c d}\n\ndef ZernikeIndependenceTarget.IsSymmetry (N : ℕ) (γ : ℕ → ℂ)\n    (base T : Module.End ℂ (MvPolynomial (Fin 2) ℂ)) : Prop :=\n  T - base ∈ ZernikeIndependenceTarget.corrections N ∧\n    T * ZernikeIndependenceTarget.hamiltonian N γ -\n      ZernikeIndependenceTarget.hamiltonian N γ * T = 0\n\ndef ZernikeIndependenceTarget.OrderedIndependent\n    (H C T : Module.End ℂ (MvPolynomial (Fin 2) ℂ)) : Prop :=\n  LinearIndependent ℂ\n    (fun e : ℕ × ℕ × ℕ => H ^ e.1 * C ^ e.2.1 * T ^ e.2.2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N → ∀ γ : ℕ → ℂ,\n    (∀ k : ℕ, 1 ≤ k → k ≤ N → (γ k).im = 0 ∨ (γ k).re = 0) →\n    ∀ T U : Module.End ℂ (MvPolynomial (Fin 2) ℂ),\n      ZernikeIndependenceTarget.IsSymmetry N γ\n        (ZernikeIndependenceTarget.p 1 ^ 2) T →\n      ZernikeIndependenceTarget.IsSymmetry N γ\n        (ZernikeIndependenceTarget.p 0 ^ 2) U →\n      ZernikeIndependenceTarget.OrderedIndependent\n        (ZernikeIndependenceTarget.hamiltonian N γ)\n        ZernikeIndependenceTarget.angularMomentum T ∧\n      ZernikeIndependenceTarget.OrderedIndependent\n        (ZernikeIndependenceTarget.hamiltonian N γ)\n        ZernikeIndependenceTarget.angularMomentum U\n",
+    "state": "preparing",
+    "target_digest": "0d190946f479fe75da4bf40ea5b1249828c7db05d1af45ad1e54e94b2a787db2"
+  },
+  "target_id": "proposition"
+}

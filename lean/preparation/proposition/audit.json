@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source quantifies every order in the stated range. The target includes order one and does not exclude zero or mixed permitted coefficients.",
+      "clause": "order-coefficients-and-symmetry-pair",
+      "conclusion": "The first part of the conjecture sets the parameter scope for the second part. The Lean binders pass every allowed instance to the conjunction of the two independence assertions.",
+      "definitions": "The order is a positive integer. Each relevant coefficient belongs to the real axis or the imaginary axis in the complex numbers. The symbols for the two extra symmetries refer to operators with the prescribed kinetic bases.",
+      "dependencies": "Equations Two dot One, Two dot Three, and Two dot Five through Two dot Seven supply the antecedent definitions. The fixed ladder result gives witnesses for both symmetry conditions.",
+      "hypotheses": "The first two lines of the proposition require a positive order and the coefficient disjunction on the closed index range. The next lines use the two prescribed bases and require both symmetry predicates.",
+      "nonvacuity": "The related pinned theorem establishes that the symmetry hypotheses have witnesses in the same polynomial operator model. That theorem is not reused as an independence proof.",
+      "quantifiers": "Part one supplies every positive order and allowed coefficient choice. Part two refers to the pair there. The conditional reading after Equation Two dot Seven supports taking arbitrary operators meeting the two displayed requirements.",
+      "scope_and_credit": "Conjecture One on page nineteen supplies the scope and the named symmetries. The five original authors give the conditional independence reading after Equation Two dot Seven. The frozen proposition quantifies admissible pairs under that reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin two indices zero and one represent the source coordinates one and two, including both coordinate terms in the dot and angular-momentum definitions.",
+      "clause": "operator-realization",
+      "conclusion": "The operator definitions feed the same Hamiltonian and angular momentum into each ordered-independence predicate. No unrelated carrier or analytic domain is introduced.",
+      "definitions": "The multiplication operators, negative imaginary derivative operators, dot operator, Hamiltonian, and angular momentum occur in the same order and with the same signs in README and Target.lean.",
+      "dependencies": "The source locator points to equations two point one, two point three, and two point five. The frozen Lean fragment is the exact target fragment reviewed against those definitions.",
+      "hypotheses": "The source permits real or purely imaginary coefficients in the indexed range. The target imposes the corresponding real-part or imaginary-part disjunction only where the Hamiltonian uses a coefficient.",
+      "nonvacuity": "The polynomial endomorphism carrier is the same carrier used by the pinned related theorem, so the formal operators and symmetry hypotheses have the intended algebraic setting.",
+      "quantifiers": "The differential formulas in the source have two coordinate indices. The frozen polynomial realization applies each formula to every polynomial, with both coordinate indices represented by Fin two.",
+      "scope_and_credit": "The operator formulas come from Section Two of the source. Complex polynomial wavefunctions are the explicit algebraic realization chosen for this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant generator is outside the positive-degree ansatz, while the zero correction belongs to the span. Degree zero for the grading forces an even total degree, with momentum degree at most the stated order.",
+      "clause": "symmetry-hypotheses",
+      "conclusion": "These hypotheses are used as antecedents for the two separate independence conclusions. The target does not add a hidden commutation assumption with angular momentum.",
+      "definitions": "The correction space is the complex span of exactly the monomials displayed in the frozen README. IsSymmetry subtracts the appropriate kinetic base and states the commutator as composition difference equal to zero.",
+      "dependencies": "The correction and commutator clause is attributed to the paper definitions. The related theorem is cited only to document the independent subquestion boundary and not as a solution.",
+      "hypotheses": "The first candidate is based at the second momentum square and the second at the first momentum square. Both are required to commute with the same Hamiltonian, matching the source equations.",
+      "nonvacuity": "The related fixed theorem constructs such symmetry operators with the same correction span. This establishes that the conditional hypotheses are not a vacuous replacement for the source question.",
+      "quantifiers": "The source ansatz ranges over positive grading-zero normal-ordered monomial degrees up to twice the order. The target uses the same four natural-number exponents and the same equality and bounds.",
+      "scope_and_credit": "Equations Two dot Six and Two dot Seven specify the two kinetic terms, the correction ansatz, and commutation. Part one on page nineteen discusses momentum order separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent indices range over all natural numbers, including zero powers, and the source finite-support qualification is represented by LinearIndependent. Both candidate symmetries are covered.",
+      "clause": "ordered-independence-and-quantifiers",
+      "conclusion": "Both conjuncts require every finite scalar relation of the corresponding ordered family to have all coefficients zero. This is the affirmative direction of the algebraic independence assertion.",
+      "definitions": "OrderedIndependent is the complex-linear independence of the family indexed by three natural exponents. Its factor order is Hamiltonian, angular momentum, and the chosen extra symmetry. The frozen manuscript defines the convention explicitly.",
+      "dependencies": "The conclusion uses the complex vector space of polynomial endomorphisms. The fixed ladder result supplies admissible symmetry witnesses. The ordered independence obligations require their own proof.",
+      "hypotheses": "The finite-support scalar-relation meaning in the README is equivalent to the Lean LinearIndependent family over the complex numbers. The target applies it on all polynomial wavefunctions through the endomorphism carrier.",
+      "nonvacuity": "Both symmetry predicates have simultaneous witnesses for each allowed order and coefficient sequence by the fixed ladder theorem. The exponent family includes the identity as its zero-exponent member.",
+      "quantifiers": "The source conclusion has two triples and an all-order claim. The target quantifies arbitrary T and U satisfying the two corresponding symmetry hypotheses, then requires one linear-independence result for each.",
+      "scope_and_credit": "Part two on page nineteen asserts independence for each triple. The manuscript explicitly chooses the listed operator order as its algebraic interpretation on polynomial wavefunctions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ab19e71d4293de99402dc03a1ae1784fc1222e9857e8f9a1ddc6690d1c5c80a",
+  "repository": "lean4human/L4H-20261211-073354-63E5-CampoamorStursbergZernikeSymmetryAlgebraicIndependence",
+  "reviewer_operation": "site-review-1pXN1f25pL9J9NoOYTKVd7XNxST_sTXvjUujeAMiVQw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and target with the entire second part of Conjecture One, the order and coefficient scope in its first part, and the definitions and conditional independence sentence in Section Two. The logical scope is both independence claims after the prescribed symmetries have been found. The registered universal pair and the fixed order of factors specify how this conditional reading is formalized on polynomial wavefunctions. The first part also discusses the momentum orders of the symmetries, and the third part covers their ladder algebra. Those are distinct obligations. The fixed ladder result supplies admissible witnesses throughout the coefficient range. The frozen conclusion retains all natural exponent triples, arbitrary finite scalar relations, and both separate implications from a zero operator relation to zero coefficients.",
+  "source_digest": "acb2dd7726e8a42eb2dbc5cbeb88a0bc600455c487867590845e17758c480796",
+  "target_id": "proposition"
+}
